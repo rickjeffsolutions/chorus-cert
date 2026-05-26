@@ -1,0 +1,103 @@
+# chorus-cert .gitignore
+# started this on a tuesday, probably broken in some edge case, don't care
+
+# --- node ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+package-lock.json
+
+# --- build output ---
+dist/
+build/
+out/
+.next/
+.nuxt/
+.output/
+coverage/
+*.tsbuildinfo
+
+# --- env / secrets ---
+# Fatima told me to add this after the incident. you know which incident.
+.env
+.env.*
+!.env.example
+.env.local
+.env.production
+.env.staging
+secrets.json
+secrets.local.json
+config/local.js
+config/production.js
+
+# --- certs and keys (CCLI audit stuff, do NOT commit) ---
+# TODO: ticket #338 — set up proper vault integration, until then just hoping nobody forgets this
+*.pem
+*.key
+*.p12
+*.pfx
+certs/
+private/
+
+# --- logs ---
+logs/
+*.log
+*.log.*
+
+# --- OS garbage ---
+.DS_Store
+.DS_Store?
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+._*
+
+# --- editor junk ---
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.swp
+*~
+.project
+.classpath
+
+# --- local overrides, devs keep committing this and it breaks staging --- 
+# серьёзно, хватит уже
+*.local
+local.*
+local/
+override/
+
+# --- temp / cache ---
+.cache/
+.parcel-cache/
+tmp/
+temp/
+.turbo/
+
+# --- test artifacts ---
+test-results/
+playwright-report/
+cypress/videos/
+cypress/screenshots/
+
+# --- misc ---
+# this folder somehow had 4GB of CCLI PDFs in it at one point. never again
+uploads/
+downloads/
+*.sqlite
+*.sqlite3
+*.db
+
+# --- docker local stuff ---
+docker-compose.override.yml
